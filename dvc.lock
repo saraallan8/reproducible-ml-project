@@ -37,8 +37,8 @@ stages:
       size: 235547
     - path: src/train.py
       hash: md5
-      md5: 11b63a3e8d62153a6a1f1f43e4882063
-      size: 3026
+      md5: 23bfd84c597dd65a83ec171e7a8e0d97
+      size: 3397
     params:
       params.yaml:
         training.n_estimators: 150
@@ -56,3 +56,27 @@ stages:
       hash: md5
       md5: 37cd925d8a88ba31397313bfbd0ac8d3
       size: 17894442
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 599a672aa183dcd9a93aa40ed2386751
+      size: 59181
+    - path: models/linear_regression.pkl
+      hash: md5
+      md5: ed878fc20ddc5c19e3b0da980f75d6f6
+      size: 5523
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 37cd925d8a88ba31397313bfbd0ac8d3
+      size: 17894442
+    - path: src/evaluate.py
+      hash: md5
+      md5: 9e9f9aec52abf431b38afb5324673de4
+      size: 1238
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 2e319263ea793633246948aca504c5c5
+      size: 357

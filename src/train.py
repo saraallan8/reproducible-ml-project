@@ -89,7 +89,16 @@ for name, model in models.items():
 
         mlflow.log_param("model_name", name)
 
+        if name == "Linear Regression":
+         mlflow.log_param("fit_intercept", model.fit_intercept)
+
+        elif name == "Random Forest":
+         mlflow.log_param("n_estimators", model.n_estimators)
+         mlflow.log_param("max_depth", model.max_depth)
+         mlflow.log_param("random_state", model.random_state)
+
         mlflow.log_metric("MAE", mae)
+        mlflow.log_metric("MSE", mse)
         mlflow.log_metric("RMSE", rmse)
         mlflow.log_metric("R2", r2)
 
