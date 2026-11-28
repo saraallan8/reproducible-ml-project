@@ -12,3 +12,6 @@ mlflow.db
 .ipynb_checkpoints/
 
 .vscode/
+
+# Google OAuth credentials
+client_secret_*.json

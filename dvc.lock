@@ -50,7 +50,7 @@ stages:
       size: 5523
     - path: models/model_comparison.csv
       hash: md5
-      md5: e24e63c8b86ccf48142d0fec2ee8b0c7
+      md5: 3a82ddba6ee430b1233747a0a68e9644
       size: 163
     - path: models/random_forest.pkl
       hash: md5
@@ -78,5 +78,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 2e319263ea793633246948aca504c5c5
+      md5: 27f2bac991d3fdfdc2675d2133f17702
       size: 357
