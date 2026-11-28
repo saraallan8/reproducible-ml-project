@@ -41,7 +41,7 @@ stages:
       size: 3026
     params:
       params.yaml:
-        training.n_estimators: 100
+        training.n_estimators: 150
         training.random_state: 42
     outs:
     - path: models/linear_regression.pkl
@@ -50,9 +50,9 @@ stages:
       size: 5523
     - path: models/model_comparison.csv
       hash: md5
-      md5: 06085d20afe615e559174bda48bf83cc
-      size: 161
+      md5: e24e63c8b86ccf48142d0fec2ee8b0c7
+      size: 163
     - path: models/random_forest.pkl
       hash: md5
-      md5: 299d0d13843eaab499ad2881843708ae
-      size: 11997882
+      md5: 37cd925d8a88ba31397313bfbd0ac8d3
+      size: 17894442
