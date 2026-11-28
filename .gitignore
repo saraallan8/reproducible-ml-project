@@ -12,4 +12,3 @@ mlflow.db
 .ipynb_checkpoints/
 
 .vscode/
-/models

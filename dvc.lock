@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw/data.csv
+      hash: md5
+      md5: 9cb2bcd4e66b982c4e6664e6eea1ab41
+      size: 526795
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 3b1049eaee23fe43f6a6ca5450634460
+      size: 1401
+    params:
+      params.yaml:
+        preprocessing.random_state: 42
+        preprocessing.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 599a672aa183dcd9a93aa40ed2386751
+      size: 59181
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 1dc08ae74e214b45545cedbda4e63440
+      size: 235547
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 599a672aa183dcd9a93aa40ed2386751
+      size: 59181
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 1dc08ae74e214b45545cedbda4e63440
+      size: 235547
+    - path: src/train.py
+      hash: md5
+      md5: 11b63a3e8d62153a6a1f1f43e4882063
+      size: 3026
+    params:
+      params.yaml:
+        training.n_estimators: 100
+        training.random_state: 42
+    outs:
+    - path: models/linear_regression.pkl
+      hash: md5
+      md5: ed878fc20ddc5c19e3b0da980f75d6f6
+      size: 5523
+    - path: models/model_comparison.csv
+      hash: md5
+      md5: 06085d20afe615e559174bda48bf83cc
+      size: 161
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 299d0d13843eaab499ad2881843708ae
+      size: 11997882
