@@ -10,6 +10,13 @@ from sklearn.metrics import mean_absolute_error
 from sklearn.metrics import mean_squared_error, r2_score
 import mlflow
 import mlflow.sklearn
+import yaml
+
+with open("params.yaml", "r") as file:
+    params = yaml.safe_load(file)
+
+random_state = params["training"]["random_state"]
+n_estimators = params["training"]["n_estimators"]
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
 mlflow.set_experiment("House Price Prediction")
@@ -46,9 +53,9 @@ models = {
     "Linear Regression": LinearRegression(),
 
     "Random Forest": RandomForestRegressor(
-        n_estimators=100,
+        n_estimators=n_estimators,
         max_depth=15,
-        random_state=42,
+        random_state=random_state,
         n_jobs=-1
     )
 }
@@ -97,10 +104,6 @@ for name, model in models.items():
             "RMSE": rmse,
             "R2": r2
         }
-
-        filename = name.lower().replace(" ", "_") + ".pkl"
-
-        joblib.dump(pipeline, f"models/{filename}")
 
         print("MAE:", mae)
         print("RMSE:", rmse)
