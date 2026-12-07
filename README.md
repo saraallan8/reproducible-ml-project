@@ -2,11 +2,11 @@
 
 ## 📌 Project Overview
 
-This project implements a reproducible Machine Learning pipeline for House Price Prediction.
+This project implements a reproducible machine learning pipeline and HTTP prediction service for house prices.
 
-It uses **DVC (Data Version Control)** to manage data and pipeline stages, **MLflow** to track experiments, and GitHub for source code version control.
+It uses **DVC (Data Version Control)** to manage data and pipeline stages, **MLflow** to track experiments, **FastAPI** to serve predictions, and **Docker** to package the API.
 
-The project automates data preprocessing, model training, and model evaluation to ensure that experiments can be reproduced consistently.
+The project automates data preprocessing, model training, and evaluation, and includes **pytest** tests for the API.
 
 ## 🎯 Project Objectives
 
@@ -16,6 +16,9 @@ The project automates data preprocessing, model training, and model evaluation t
 - Track experiments using MLflow.
 - Manage data and pipeline dependencies using DVC.
 - Store DVC-tracked data in Google Drive.
+- Serve predictions through a validated REST API.
+- Package and run the API in Docker.
+- Test API behavior with pytest.
 
 ## 🛠️ Technologies Used
 
@@ -25,6 +28,9 @@ The project automates data preprocessing, model training, and model evaluation t
 - DVC
 - DVC Google Drive
 - MLflow
+- FastAPI and Uvicorn
+- Docker
+- pytest
 - Git and GitHub
 
 ## 📂 Project Structure
@@ -47,11 +53,19 @@ reproducible-ml-project/
 ├── reports/
 │   └── metrics.json
 │
+├── tests/
+│   └── test_app.py
+│
 ├── src/
 │   ├── data_preprocessing.py
 │   ├── train.py
 │   └── evaluate.py
 │
+├── app.py
+├── Dockerfile
+├── .dockerignore
+├── pytest.ini
+├── requirements-prod.txt
 ├── .dvc/
 ├── dvc.yaml
 ├── dvc.lock
@@ -235,6 +249,77 @@ Open the following address in your browser:
 ```text
 http://127.0.0.1:5000
 ```
+
+## Prediction API
+
+The API uses the trained Random Forest pipeline at `models/random_forest.pkl` by default. Download the DVC artifacts or run the pipeline before starting the API. If the model is missing, `/health` reports `degraded`, `/ready` returns HTTP 503, and predictions are unavailable.
+
+Start the prediction API locally:
+
+```bash
+python -m uvicorn app:app --reload
+```
+
+Interactive API documentation is available at <http://127.0.0.1:8000/docs>.
+
+Send a prediction request to `POST /predict` with the following JSON fields:
+
+```json
+{
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "sqft_living": 1800,
+  "sqft_lot": 5000,
+  "floors": 1,
+  "waterfront": 0,
+  "view": 0,
+  "condition": 3,
+  "yr_built": 1995,
+  "yr_renovated": 0,
+  "city": "Seattle",
+  "statezip": "WA 98101"
+}
+```
+
+The response contains the predicted price and the model path, for example:
+
+```json
+{
+  "predicted_price": 484076.22,
+  "model_path": "/app/models/random_forest.pkl"
+}
+```
+
+The `model_path` value reflects the configured model location and will differ when running locally.
+
+The API also provides `GET /health` for service health and `GET /ready` for model readiness.
+
+## Automated Tests
+
+Run the API test suite from the repository root:
+
+```bash
+python -m pytest
+```
+
+## Docker
+
+Download the DVC artifacts and reproduce the pipeline to ensure the model file exists before building the image. The Dockerfile packages `models/random_forest.pkl` from the local `models/` directory:
+
+```bash
+dvc pull
+dvc repro
+docker build -t house-price-api .
+docker run --rm -p 8000:8000 house-price-api
+```
+
+Open <http://127.0.0.1:8000/docs> to use the containerized API. To load a model at a different path inside the container, set `MODEL_PATH`:
+
+```bash
+docker run --rm -p 8000:8000 -e MODEL_PATH=/app/models/random_forest.pkl house-price-api
+```
+
+The production dependencies used by the image are listed in `requirements-prod.txt`.
 
 ## 👩‍💻 Author
 
