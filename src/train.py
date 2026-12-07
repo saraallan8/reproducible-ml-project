@@ -36,7 +36,7 @@ numerical_features = X_train.select_dtypes(
 ).columns.tolist()
 
 categorical_features = X_train.select_dtypes(
-    include=["object", "str"]
+    include=["object", "string"]
 ).columns.tolist()
 
 
